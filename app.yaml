@@ -20,6 +20,6 @@ spec:
         # INTENTIONAL BUG: Invalid memory limit format (missing "Mi")
         resources:
           limits:
-            memory: 256 
+            memory: 256Mi 
           requests:
-            memory: 128
+            memory: 128Mi
