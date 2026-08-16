@@ -3,7 +3,6 @@ kind: Deployment
 metadata:
   name: bad-nginx
 spec:
-  replicas: 2
   selector:
     matchLabels:
       app: nginx
@@ -17,7 +16,6 @@ spec:
         image: nginx:1.21 # This is fine
         ports:
         - containerPort: 80
-        # INTENTIONAL BUG: Invalid memory limit format (missing "Mi")
         resources:
           limits:
             memory: 256Mi 
