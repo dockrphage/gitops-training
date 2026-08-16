@@ -1,0 +1,26 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: db-migration
+  annotations:
+    # CRITICAL: This tells ArgoCD to run this before syncing the main resources
+    argocd.argoproj.io/hook: PreSync
+    # CRITICAL: This sets the execution order. Lower wave numbers run first.
+    argocd.argoproj.io/wave: "0"
+spec:
+  ttlSecondsAfterFinished: 60  # Auto-cleanup after 60 seconds
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: migrator
+        image: alpine:latest
+        command:
+          - /bin/sh
+          - -c
+          - |
+            echo "Starting database migration for version v1.2..."
+            sleep 15   # Simulates a real migration taking 15 seconds
+            echo "Migration completed successfully!"
+        # Simulate a failure scenario: Uncomment the line below to test a failed hook
+        # - echo "FATAL: Table already exists!" && exit 1
